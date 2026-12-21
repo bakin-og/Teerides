@@ -1,0 +1,692 @@
+body {
+  font-family: "Grenze Gotisch", serif;
+  font-weight: 800;
+  padding: 0;
+  margin: 0;
+  background-color: #fffdf9;
+  color: #102b26;
+}
+
+.navbar {
+  display: none;
+}
+.offcanvasnav {
+  background-color: transparent;
+  padding: 10px;
+  text-align: center;
+}
+.logo {
+  width: 100px;
+  border: none;
+}
+.offcanvas-body {
+  margin: 10px;
+}
+.offcanvas-body > a {
+  display: block;
+  text-align: center;
+  padding: 10px;
+  margin: 15px;
+  letter-spacing: 2px;
+  color: #fffdf9;
+  border-top-right-radius: 30px;
+  border-bottom-left-radius: 20px;
+  background-color: #9e5139;
+}
+a {
+  text-decoration: none;
+  color: #102b26;
+}
+.first {
+  word-spacing: 2px;
+  padding: 20px;
+}
+.img1 {
+  width: 100%;
+}
+.btn {
+  background-color: #9e5139;
+  color: #fffdf9;
+  border-top-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  border-style: dashed;
+  animation-name: btn;
+  animation-duration: 7s;
+  animation-iteration-count: infinite;
+}
+@keyframes btn {
+  0% {
+    background-color: #9e5139;
+  }
+  25% {
+    background-color: #102b26;
+    color: #fffdf9;
+  }
+  50% {
+    background-color: #fffdf9;
+    color: #9e5139;
+  }
+  100% {
+    background-color: #9e5139;
+    color: #fffdf9;
+  }
+}
+.premium {
+  color: #9e5139;
+}
+.img6 {
+  width: 100%;
+}
+.list-group-item {
+  padding: 10px;
+  font-weight: bolder;
+  text-align: center;
+  word-spacing: 2px;
+  border-style: dotted;
+  border-color: #9e5139;
+}
+.list-group-item:hover {
+  box-shadow: 0px 0px 30px 0px #9e5139;
+}
+small {
+  display: flex;
+  justify-content: center;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  border-bottom: 20px inset;
+}
+.second {
+  padding: 30px;
+  text-align: center;
+  letter-spacing: 2px;
+  word-spacing: 4px;
+  background-color: #102b26;
+  color: #fffdf9;
+}
+.whodiv,
+.whatdiv,
+.whydiv,
+.muchdiv {
+  box-shadow: 0px 0px 10px 2px #fffdf9;
+  padding: 20px;
+}
+.whodiv:hover {
+  transform: scale(1.05);
+  transition: all 0.3s ease-in-out;
+}
+.whatdiv:hover {
+  transform: scale(1.05);
+  transition: all 0.3s ease-in-out;
+}
+.whydiv:hover {
+  transform: scale(1.05);
+  transition: all 0.3s ease-in-out;
+}
+.muchdiv:hover {
+  transform: scale(1.05);
+  transition: all 0.3s ease-in-out;
+}
+.second h1 {
+  text-align: center;
+  text-transform: capitalize;
+}
+.table {
+  table-layout: fixed;
+  width: 100%;
+}
+.tablediv {
+  text-align: center;
+  color: #9e5139;
+  letter-spacing: 1px;
+  padding: 30px;
+}
+.luxbtn {
+  background-color: #fffdf9;
+  color: #9e5139;
+  padding: 10px;
+}
+.book {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.bestsellerdiv {
+  background-color: #193a33;
+  background-image: url("/tee-rides-logo.svg");
+  background-size: 80px 80px;
+  background-position: top right;
+  background-repeat: no-repeat;
+  color: #fffdf9;
+  background-attachment: fixed;
+}
+
+.card:hover {
+  box-shadow: 0px 0px 5px 0px #102b26;
+  color: #9e5139;
+  font-weight: bold;
+  transform: scale(1.02);
+  transition: all 0.3s ease-in-out;
+}
+
+.figure {
+  box-shadow: 0px 0px 0px 5px #fffdf9;
+}
+.figure-caption {
+  box-shadow: 0px 0px 20px 0px #102b26;
+  padding: 10px;
+  color: #102b26;
+}
+.figure > img {
+  width: 100%;
+  height: 40vh;
+}
+.card-img-top {
+  border: 1px solid #9e5139;
+  height: 300px;
+  width: 100%;
+}
+.featured {
+  box-shadow: 0px 0px 10px 0px #102b26;
+}
+.third {
+  background-color: #193a33;
+  background-image: url("/tee-rides-logo.svg");
+  background-size: 80px 80px;
+  background-position: top right;
+  background-repeat: no-repeat;
+  color: #fffdf9;
+}
+.thirdimg > img {
+  padding: 10px;
+  box-shadow: 0px 0px 10px 0px #102b26;
+}
+.review {
+  margin-bottom: 30px;
+}
+
+.revmain {
+  background-color: #fffdf9;
+  padding: 20px;
+  box-shadow: 0px 0px 10px 0px #102b26;
+}
+
+.divyusuf {
+  padding: 20px;
+}
+
+.divyusuf:hover {
+  transform: scale(1.05);
+  transition: all 0.3s ease-in-out;
+  color: #9e5139;
+}
+.divolly {
+  padding: 20px;
+}
+.divolly:hover {
+  transform: scale(1.05);
+  transition: all 0.3s ease-in-out;
+  color: #9e5139;
+}
+.divtaiwo {
+  padding: 20px;
+}
+.divtaiwo:hover {
+  transform: scale(1.05);
+  transition: all 0.3s ease-in-out;
+  color: #9e5139;
+}
+.client1, .client2, .client3{
+  width: 100%;
+  height: 300px;
+}
+.faq {
+  box-shadow: 0px 0px 10px 0px #102b26;
+  font-weight: bold;
+}
+.faqimg {
+  width: 100%;
+}
+.freq {
+  color: #9e5139;
+  text-align: center;
+}
+.divservices {
+  box-shadow: 0px 0px 10px 0px #102b26;
+  color: #9e5139;
+  padding: 10px;
+}
+.services {
+  margin: 10px;
+}
+button {
+  background-color: #9e5139;
+  border-radius: 50px;
+  padding: 8px;
+  animation-name: button;
+  animation-duration: 7s;
+  animation-iteration-count: infinite;
+}
+@keyframes button {
+  0% {
+    background-color: #9e5139;
+  }
+  25% {
+    background-color: #102b26;
+    color: #fffdf9;
+  }
+  50% {
+    background-color: #fffdf9;
+    color: #9e5139;
+  }
+  100% {
+    background-color: #9e5139;
+    color: #fffdf9;
+  }
+}
+a {
+  color: #fffdf9;
+}
+.partner {
+  background-image: url("./images/benzcle.jpg");
+  background-position: center;
+  background-size: cover;
+}
+.car {
+  background-image: url("./images/cs35 plus.png");
+  background-size: cover;
+  background-position: center;
+  background-color: #102b26;
+}
+.save {
+  color: #fffdf9;
+  padding: 50px;
+  box-shadow: 0px 0px 5px 0px #fffdf9;
+}
+.benzcle > img,
+.prado > img,
+.hiace > img,
+.lexgx > img,
+.hilux > img {
+  width: 250px;
+  height: 200px;
+}
+.footcontainer {
+  background-color: #102b26;
+  color: #fffdf9;
+  padding: 20px;
+}
+.copywright {
+  position: relative;
+  top: 30px;
+}
+.whats {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+.aboutus h1 {
+  color: #9e5139;
+  text-align: center;
+}
+.ceo > img {
+  border-radius: 50px;
+}
+.lagosimg {
+  width: 100%;
+}
+.ceo > img {
+  width: 100%;
+}
+.lagoscar {
+  background-image: url("./images/uni k.png");
+  background-size: cover;
+  background-position: center;
+  padding: 20px;
+  background-color: #102b26;
+}
+.lagosave {
+  color: #fffdf9;
+  padding: 20px;
+  box-shadow: 0px 0px 20px 0px #fffdf9;
+}
+.teeridesdifference {
+  box-shadow: 0px 0px 10px 0px #102b26;
+  padding: 30px;
+  margin-top: 50px;
+}
+.aboutteerides > img,
+.values > img,
+.ourteam > img {
+  display: flex;
+  margin: auto;
+}
+.factsdiv > img,
+.funplaces > img,
+.slangs > img {
+  display: flex;
+  margin: auto;
+}
+.offcanvasnav > button {
+  animation: none;
+  background-color: transparent;
+}
+
+@media screen and (min-width: 768px) {
+  .what > img,
+  .who > img,
+  .why > img,
+  .much > img {
+    width: 200px;
+  }
+  .card-img-top {
+  height: 500px;
+  width: 100%;
+}
+  .client1, .client2, .client3{
+  width: 100%;
+  height: 500px;
+}
+.foot{
+  text-align: center;
+}
+  #feedbackform {
+    width: 100%;
+  }
+  #map {
+    width: 100%;
+    height: 400px;
+    box-shadow: 0px 0px 10px 0px #102b26;
+  }
+}
+@media screen and (min-width: 992px) {
+  .offcanvasnav {
+    display: none;
+  }
+  .navbar {
+    display: flex;
+    padding: 2px;
+    background-color: #9e5139;
+    border-radius: 10px;
+  }
+  .navbar-nav > a {
+    color: #fffdf9;
+    padding: 20px;
+  }
+  .collapse {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .rentcar {
+    padding: 30px;
+  }
+  .carent {
+    color: #fffdf9;
+  }
+  .logo {
+    width: 100px;
+  }
+  .list-group {
+    text-align: center;
+  }
+  .first {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .firstdiv {
+    width: 500px;
+    padding: 20px;
+  }
+  .who {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 20px;
+    margin-bottom: 50px;
+  }
+  .what {
+    display: flex;
+    justify-content: center;
+    flex-direction: row-reverse;
+    gap: 50px;
+    padding: 20px;
+    margin-bottom: 50px;
+  }
+  .whatdiv,
+  .whodiv,
+  .whydiv {
+    width: 50%;
+  }
+  .why {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    gap: 50px;
+    margin-bottom: 50px;
+  }
+  .much {
+    display: flex;
+    justify-content: center;
+    flex-direction: row-reverse;
+    gap: 50px;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 50px;
+  }
+  .why > img,
+  .who > img,
+  .what > img,
+  .much > img {
+    width: 200px;
+  }
+  ol {
+    list-style-type: disc;
+    line-height: 30px;
+    list-style-position: inside;
+  }
+  .img1 {
+    width: 100%;
+  }
+  .cards {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+  }
+  .list-group {
+    display: grid;
+    padding: 20px;
+    grid-template-columns: repeat(3, 2fr);
+    column-gap: 20px;
+    row-gap: 20px;
+  }
+  .scroler > img {
+    width: 50%;
+  }
+  .figure-caption {
+    padding: 30px;
+  }
+  .figure > img {
+    width: 50%;
+    height: 500px;
+  }
+  .bestsellers {
+    display: grid;
+    grid-template-columns: repeat(3, 2fr);
+  }
+  .thirdimg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 10px;
+    row-gap: 10px;
+  }
+  .review {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-top: 50px;
+  }
+ .client1, .client2, .client3{
+  width: 100%;
+  height: 500px;
+} 
+  .faq {
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+    text-align: center;
+    padding-bottom: 50px;
+    column-gap: 30px;
+  }
+  .faqimg {
+    padding-top: 120px;
+  }
+  .services {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px;
+  }
+  .car {
+    padding: 60px;
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 20px;
+  }
+  .offer {
+    padding: 10px;
+  }
+  .moreoptions {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 20px;
+    row-gap: 20px;
+  }
+  .lagoscar {
+    padding: 60px;
+  }
+  .firstcontactdiv {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin-top: 50px;
+  }
+  .aboutteerides {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: start;
+    gap: 50px;
+    margin-top: 30px;
+  }
+  .aboutteerides > img {
+    width: 400px;
+    padding-bottom: 50px;
+  }
+  .values {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: start;
+    flex-direction: row-reverse;
+    gap: 50px;
+    margin-top: 50px;
+  }
+  .values > img {
+    width: 400px;
+    padding-bottom: 250px;
+  }
+  .ourteam {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: start;
+    gap: 50px;
+    margin-top: 50px;
+  }
+  .ourteam > img {
+    width: 400px;
+  }
+  .ceo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: start;
+    gap: 50px;
+    margin-top: 50px;
+  }
+  .ceo > img {
+    border: 10px solid #fffdf9;
+    border-radius: 50%;
+    box-shadow: 0px 0px 3px 0px #9e5139;
+    width: 400px;
+  }
+  .aboutcontact {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 50px;
+    margin-top: 50px;
+  }
+  .feedback {
+    width: 100%;
+  }
+  #feedbackform {
+    width: 100%;
+    padding-top: 50px;
+  }
+  .milestone {
+    text-align: start;
+    align-items: center;
+    margin-top: 50px;
+  }
+  .milestone > h1 {
+    text-align: start;
+  }
+  .milestone > img {
+    width: 400px;
+  }
+  .factsdiv {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    align-items: center;
+    text-align: start;
+    gap: 50px;
+    margin-top: 50px;
+  }
+  .factsdiv > img {
+    width: 400px;
+  }
+  .funplaces {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: start;
+    gap: 50px;
+    margin-top: 50px;
+  }
+  .funplaces > img {
+    width: 400px;
+  }
+  .slangs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: start;
+    flex-direction: row-reverse;
+    gap: 50px;
+    margin-top: 50px;
+  }
+  .slangs > img {
+    width: 400px;
+  }
+
+  #map {
+    width: 100%;
+    height: 400px;
+    box-shadow: 0px 0px 10px 0px #102b26;
+  }
+}
