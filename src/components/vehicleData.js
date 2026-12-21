@@ -33,8 +33,8 @@ import toyotaLandCruiser from "../images/toyolandcruise.jpg";
 const singlePhotoViews = (image) =>
   image
     ? [
-        { src: image, label: "Exterior view" },
-        { src: image, label: "Closer detail", isDetail: true },
+        { src: image, label: "Full photo" },
+        { src: image, label: "Zoomed photo", isDetail: true },
       ]
     : [{ src: null, label: "Photo unavailable" }];
 

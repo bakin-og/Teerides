@@ -8,7 +8,10 @@ const Footer = () => (
           <p className="site-footer-eyebrow">Your next journey starts here</p>
           <h2>Wherever you’re going,<br />ride with care.</h2>
         </div>
-        <Link className="site-footer-book" to="/checkout">Book a ride <span aria-hidden="true">↗</span></Link>
+        <div className="site-footer-guidance">
+          <strong>Planning your trip?</strong>
+          <p>Compare estimated rates by vehicle and service. Our team confirms availability and the final price.</p>
+        </div>
       </div>
       <div className="site-footer-grid">
         <div className="site-footer-brand">

@@ -12,7 +12,7 @@ const About = () => (
           <h1 id="about-title">A better journey begins with <em>care.</em></h1>
           <p>Wherever you’re headed, we believe finding the right ride should feel personal, straightforward and considered.</p>
           <div className="about-actions">
-            <Link className="ride-button" to="/checkout">Plan your ride <span aria-hidden="true">↗</span></Link>
+            <Link className="ride-button" to="/cars#vehicle-fleet">Explore the fleet <span aria-hidden="true">↗</span></Link>
             <a className="about-hero-link" href="#our-story">Get to know us <span aria-hidden="true">↓</span></a>
           </div>
           <div className="about-hero-note"><span aria-hidden="true">✦</span><p>Thoughtful travel for life in Lagos and beyond.</p></div>
@@ -64,17 +64,36 @@ const About = () => (
       </section>
 
       <section className="ride-container about-leadership" aria-labelledby="about-leadership-title">
-        <div className="about-leadership-image"><img src={director} alt="Bakin, executive director of Tee Rides" loading="lazy" /></div>
-        <div className="about-leadership-copy">
-          <p className="ride-eyebrow">04 / The people behind the ride</p>
-          <h2 id="about-leadership-title">Service with a personal touch.</h2>
-          <p>Bakin leads Tee Rides with a focus on customer service, professionalism and a better travel experience. Together with the team, he works to make it easier for customers to find a ride that fits their plans.</p>
-          <div className="about-signature"><strong>Bakin</strong><span>Executive Director · Tee Rides</span></div>
+        <div className="about-leadership-profile">
+          <div className="about-leadership-image">
+            <img src={director} alt="Bakin, executive director of Tee Rides" loading="lazy" />
+            <span aria-hidden="true">Tee Rides <span>/</span> Lagos</span>
+          </div>
+          <div className="about-leadership-copy">
+            <p className="ride-eyebrow">Our Executive Director</p>
+            <h2 id="about-leadership-title">Making room for a<br /><em>better journey.</em></h2>
+            <p>Bakin leads Tee Rides with a focus on customer service, professionalism and a better travel experience. Together with the team, he works to make it easier for customers to find a ride that fits their plans.</p>
+            <div className="about-leadership-signature">
+              <span aria-hidden="true">✦</span>
+              <div><strong>Bakin</strong><span>Executive Director <span aria-hidden="true">/</span> Tee Rides</span></div>
+            </div>
+          </div>
+        </div>
+        <div className="about-leadership-work">
+          <div className="about-leadership-work-intro">
+            <h3>A considered approach to every ride.</h3>
+            <p>From the first conversation to the details of a trip, the Tee Rides team helps customers plan with care.</p>
+          </div>
+          <div className="about-leadership-work-grid">
+            <article><h4>Listening to your plans</h4><p>Share your pickup point, destination and timing so the team can understand your journey.</p></article>
+            <article><h4>Finding a suitable ride</h4><p>Explore vehicle and service options for city travel, airport pickups and trips beyond Lagos.</p></article>
+            <article><h4>Talking through details</h4><p>Discuss availability, passenger capacity and the final price with the team before confirming.</p></article>
+          </div>
         </div>
       </section>
 
       <section className="ride-container about-process" aria-labelledby="about-process-title">
-        <div><p className="ride-eyebrow">05 / Planning your ride</p><h2 id="about-process-title">Simple steps, better journeys.</h2><p>Start with your plans. We’ll help you work out the rest.</p><Link className="ride-text-link" to="/cars#vehicle-fleet">Explore the fleet <span aria-hidden="true">↗</span></Link></div>
+        <div><p className="ride-eyebrow">04 / Planning your ride</p><h2 id="about-process-title">Simple steps, better journeys.</h2><p>Start with your plans. We’ll help you work out the rest.</p><Link className="ride-text-link" to="/cars#vehicle-fleet">Explore the fleet <span aria-hidden="true">↗</span></Link></div>
         <ol>
           <li><span>01</span><div><h3>Find your ride</h3><p>Explore the fleet and choose a vehicle and service that suit your trip.</p></div></li>
           <li><span>02</span><div><h3>Share your plans</h3><p>Add your date, pickup and journey details to your booking request.</p></div></li>

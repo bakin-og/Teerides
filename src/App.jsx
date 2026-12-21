@@ -57,7 +57,7 @@ const PageRoutes = () => {
       });
     }, { threshold: 0.05 });
 
-    main.querySelectorAll(".home-welcome, .home-section-heading, .home-service-grid article, .ride-section-heading, .home-how, .ride-review, .home-faq, .ride-booking-cta, .about-story, .about-section-heading, .about-service-grid article, .about-values-grid article, .about-leadership, .about-next, .lagos-guide-heading, .lagos-guide-grid article, .lagos-planning, .lagos-next, .pricing-selector, .pricing-results-heading, .escort-pricing, .booking-form, .contact-form-card, .site-footer-intro").forEach((element) => observer.observe(element));
+    main.querySelectorAll(".home-welcome, .home-section-heading, .home-service-grid article, .ride-section-heading, .home-how, .ride-review, .home-faq, .about-story, .about-section-heading, .about-service-grid article, .about-values-grid article, .about-leadership, .about-next, .lagos-guide-heading, .lagos-guide-grid article, .lagos-planning, .lagos-next, .pricing-selector, .pricing-results-heading, .escort-pricing, .booking-form, .contact-form-card, .site-footer-intro").forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, [pathname]);
 

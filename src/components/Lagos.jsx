@@ -46,8 +46,8 @@ const Lagos = () => (
       </section>
 
       <section className="ride-container lagos-next" aria-labelledby="lagos-next-title">
-        <div><p className="ride-eyebrow">Ready when you are</p><h2 id="lagos-next-title">Let’s make your next move.</h2><p>Start a booking request or talk to us about your plans.</p></div>
-        <div className="ride-actions"><Link className="ride-button lagos-hero-button" to="/checkout">Book a ride <span aria-hidden="true">↗</span></Link><Link className="lagos-hero-link" to="/contact#contact-details">Contact our team <span aria-hidden="true">↗</span></Link></div>
+        <div><p className="ride-eyebrow">Plan with confidence</p><h2 id="lagos-next-title">Find the right option.</h2><p>Compare estimated prices by vehicle and service, or talk to our team about your plans.</p></div>
+        <div className="ride-actions"><Link className="ride-button lagos-hero-button" to="/pricing">Compare prices <span aria-hidden="true">↗</span></Link><Link className="lagos-hero-link" to="/contact#contact-details">Contact our team <span aria-hidden="true">↗</span></Link></div>
       </section>
     </div>
     <Footer />

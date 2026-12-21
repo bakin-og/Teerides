@@ -81,7 +81,6 @@ const Home = () => (
       <div className="faq-list">{faqQuestions.slice(0, 4).map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       <div className="ride-actions"><Link className="ride-text-link" to="/faq">Explore all questions →</Link></div>
     </section>
-    <section className="ride-container ride-booking-cta"><div><p className="ride-eyebrow">Ready when you are</p><h2>Let’s get you moving.</h2><p>Tell us where you’re headed and we’ll help plan the ride.</p></div><Link className="ride-button" to="/checkout">Book a ride</Link></section>
     <Footer />
   </>
 );

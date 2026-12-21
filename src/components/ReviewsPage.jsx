@@ -12,7 +12,7 @@ const ReviewsPage = () => (
           <p>Every trip has its own story. Here are a few words from customers on the comfort, service and details that mattered to them.</p>
           <div className="reviews-hero-actions">
             <a href="#customer-stories">Read their stories <span aria-hidden="true">↓</span></a>
-            <Link to="/checkout">Plan your journey <span aria-hidden="true">↗</span></Link>
+            <Link to="/cars#vehicle-fleet">Explore the fleet <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="reviews-hero-note"><span aria-hidden="true">✦</span><p>Real words.<br />Thoughtful journeys.</p></div>
         </div>

@@ -39,8 +39,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .site-footer-intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 28px; padding-bottom: clamp(32px, 5vw, 52px); border-bottom: 1px solid #47695b; }
 .site-footer-eyebrow { margin: 0 0 14px; color: #efcda9; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .site-footer-intro h2 { margin: 0; color: #fffdf9; font-family: "Fraunces", Georgia, serif; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.12; }
-.site-footer-book { display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; min-height: 50px; padding: 13px 20px; border: 1px solid #efcda9; border-radius: 12px; background: #efcda9; color: #193a33; font-weight: 800; }
-.site-footer-book:hover { background: #f5dfc8; border-color: #f5dfc8; color: #193a33; }
+.site-footer-guidance { max-width: 310px; padding-left: 20px; border-left: 2px solid #efcda9; }
+.site-footer-guidance strong { color: #efcda9; font-size: .85rem; }
+.site-footer-guidance p { margin: 8px 0 0; color: #cfdfd2; font-size: .9rem; line-height: 1.6; }
 .site-footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.3fr; gap: clamp(24px, 4vw, 48px); padding: clamp(36px, 5vw, 56px) 0; }
 .site-footer .site-brand { color: #fffdf9; }
 .site-footer-brand p, .site-footer-contact p { max-width: 270px; margin: 16px 0; color: #cfdfd2; font-size: .9rem; line-height: 1.7; }
@@ -67,6 +68,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .fleet-photo > * { position: relative; }
 .fleet-image-frame { position: relative; display: grid; place-items: center; width: min(100%, 544px); aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: #f1f3eb; }
 .fleet-image-frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.fleet-image-frame img.fleet-photo-detail { transform: scale(1.65); }
 .fleet-viewport { margin: 0 -12px; overflow-x: clip; overflow-y: visible; touch-action: pan-y; cursor: grab; }
 .fleet-viewport.is-dragging { cursor: grabbing; user-select: none; }
 .fleet-track { --dx: 0px; display: flex; width: 300%; will-change: transform; transform: translate3d(calc(-100% / 3 + var(--dx)), 0, 0); }
@@ -372,11 +374,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .booking-review dt, .escort-pricing dt { color: #53645a; font-weight: 600; }
 .booking-review dd, .escort-pricing dd { margin: 0; overflow-wrap: anywhere; font-weight: 700; }
 .fleet-photo { align-content: start; gap: 12px; }
-.fleet-photo-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; min-height: 33px; }
-.fleet-photo-options button { border: 1px solid #cbd9ce; border-radius: 999px; background: #fffdf9; color: #193a33; padding: 7px 12px; font-size: .75rem; cursor: pointer; }
+.fleet-photo-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; border: 1px solid #cbd9ce; border-radius: 999px; background: #fffdf9; }
+.fleet-photo-options button { min-height: 44px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: #193a33; padding: 8px 16px; font-size: .75rem; font-weight: 700; cursor: pointer; }
 .fleet-photo-options button.active { background: #193a33; border-color: #193a33; color: #fffdf9; }
-.ride-booking-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: clamp(24px, 5vw, 48px); border-radius: 24px; background: #e9eee6; }
-.ride-booking-cta h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }
 .escort-pricing { max-width: 760px; margin-top: 48px; padding: clamp(22px, 4vw, 36px); border: 1px solid #dde5dc; border-radius: 20px; background: #fffdf9; }
 .escort-pricing h2 { font-size: 1.8rem; }
 .contact-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-bottom: 70px; }
@@ -390,7 +390,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .site-menu-close { display: none; }
 .home-intro h1, .ride-hero h1, .ride-section h1, .ride-section-heading h2,
 .ride-values h2, .ride-featured-link h2, .ride-review h2, .home-faq h2,
-.ride-booking-cta h2, .booking-layout h1, .terms-content h1,
+.booking-layout h1, .terms-content h1,
 .contact-extras h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -.025em; line-height: 1.12; }
 
 .about-page { padding-top: clamp(24px, 4vw, 50px); }
@@ -417,7 +417,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .about-image-caption span { color: #efcda9; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .about-image-caption strong { color: #fffdf9; font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; font-weight: 600; }
 .about-story { display: grid; grid-template-columns: .9fr 1fr; gap: clamp(32px, 8vw, 110px); padding-block: clamp(80px, 10vw, 140px); scroll-margin-top: 100px; }
-.about-story .ride-eyebrow, .about-section-heading .ride-eyebrow, .about-leadership .ride-eyebrow, .about-process .ride-eyebrow, .about-next .ride-eyebrow { margin: 0 0 18px; }
+.about-story .ride-eyebrow, .about-section-heading .ride-eyebrow, .about-process .ride-eyebrow, .about-next .ride-eyebrow { margin: 0 0 18px; }
 .about-story-heading h2 { max-width: 470px; }
 .about-story-copy p { margin: 0 0 20px; color: #53645a; line-height: 1.8; }
 .about-story-copy .about-lead { color: #193a33; font-family: "Fraunces", Georgia, serif; font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.4; }
@@ -438,13 +438,31 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .about-values-grid article > span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #e9eee6; color: #9e5139; font-size: 1.3rem; }
 .about-values-grid h3 { margin: 24px 0 10px; font-size: 1.12rem; }
 .about-values-grid p { max-width: 330px; margin: 0; color: #53645a; line-height: 1.7; }
-.about-leadership { display: grid; grid-template-columns: .85fr 1fr; align-items: center; gap: clamp(32px, 7vw, 90px); padding: clamp(24px, 4vw, 48px); border: 1px solid #dde5dc; border-radius: 24px; background: #fffdf9; }
-.about-leadership-image { min-width: 0; overflow: hidden; border-radius: 14px; background: #e9eee6; }
-.about-leadership-image img { display: block; width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; object-position: center 40%; }
-.about-leadership-copy > p:not(.ride-eyebrow) { max-width: 500px; margin: 22px 0 0; color: #53645a; line-height: 1.8; }
-.about-signature { display: grid; gap: 5px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #dde5dc; }
-.about-signature strong { font-family: "Fraunces", Georgia, serif; font-size: 1.5rem; font-weight: 600; }
-.about-signature span { color: #53645a; font-size: .85rem; }
+.about-leadership { overflow: hidden; border-radius: 24px; background: #193a33; color: #f5f7ef; }
+.about-leadership-profile { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.about-leadership-image { position: relative; min-height: 480px; overflow: hidden; background: #405b4e; }
+.about-leadership-image::after { position: absolute; inset: 55% 0 0; content: ""; background: linear-gradient(transparent, rgba(10,27,21,.75)); pointer-events: none; }
+.about-leadership-image img { display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 20%; }
+.about-leadership-image > span { position: absolute; z-index: 1; bottom: 28px; left: 30px; color: #fffdf9; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.about-leadership-image > span span { padding-inline: 5px; color: #efcda9; }
+.about-leadership-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(32px, 6vw, 76px); }
+.about-leadership-copy .ride-eyebrow { margin: 0 0 22px; color: #efcda9; }
+.about-leadership-copy h2 { color: #fffdf9; }
+.about-leadership-copy h2 em { color: #efcda9; font-weight: 400; }
+.about-leadership-copy > p:not(.ride-eyebrow) { max-width: 510px; margin: 24px 0 0; color: #d7e5d9; line-height: 1.8; }
+.about-leadership-signature { display: flex; align-items: center; gap: 16px; width: 100%; margin-top: 34px; padding-top: 24px; border-top: 1px solid rgba(220,235,219,.28); }
+.about-leadership-signature > span { display: grid; flex-shrink: 0; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(239,205,169,.55); border-radius: 50%; color: #efcda9; }
+.about-leadership-signature div { display: grid; gap: 4px; }
+.about-leadership-signature strong { color: #fffdf9; font-family: "Fraunces", Georgia, serif; font-size: 1.35rem; font-weight: 600; }
+.about-leadership-signature div > span { color: #c5d8c8; font-size: .78rem; }
+.about-leadership-work { padding: clamp(32px, 5vw, 64px); background: #e9eee6; color: #193a33; }
+.about-leadership-work-intro { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.about-leadership-work-intro h3 { max-width: 430px; margin: 0; font-family: "Fraunces", Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.15; }
+.about-leadership-work-intro p { max-width: 360px; margin: 0; color: #53645a; line-height: 1.7; }
+.about-leadership-work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+.about-leadership-work-grid article { padding-top: 20px; border-top: 1px solid #b7cbb9; }
+.about-leadership-work-grid h4 { margin: 0 0 10px; font-size: 1rem; }
+.about-leadership-work-grid p { margin: 0; color: #53645a; font-size: .9rem; line-height: 1.7; }
 .about-process { display: grid; grid-template-columns: .9fr 1fr; gap: clamp(32px, 8vw, 110px); padding-block: clamp(80px, 10vw, 130px); }
 .about-process > div > p:not(.ride-eyebrow) { max-width: 360px; margin: 20px 0; color: #53645a; line-height: 1.7; }
 .about-process ol { margin: 0; padding: 0; list-style: none; }
@@ -661,9 +679,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .booking-arrival-glow { animation: booking-arrival-glow .75s ease-out backwards; }
   .home-gallery-controls { animation: journey-reveal .8s .2s cubic-bezier(.2,.7,.2,1) backwards; }
   .fleet-navigation-arrows button, .fleet-photo-options button { transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
+  .fleet-image-frame img { transition: transform .35s ease; }
   .home-gallery-controls button { transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
-  .ride-button, .site-footer-book, .home-intro-actions button { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
-  .ride-button:active, .site-footer-book:active, .home-intro-actions button:active { transform: scale(.98); }
+  .ride-button, .home-intro-actions button { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
+  .ride-button:active, .home-intro-actions button:active { transform: scale(.98); }
   .ride-field input, .ride-field select, .contact-field input, .contact-field textarea { transition: border-color .2s ease, box-shadow .2s ease; }
   .ride-field :is(input, select):focus, .contact-field :is(input, textarea):focus { border-color: #9e5139; box-shadow: 0 0 0 4px rgba(158,81,57,.1); }
   .site-links a:not(.ride-button) { position: relative; }
@@ -672,7 +691,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .home-service-grid article, .about-service-grid article, .lagos-guide-grid article, .pricing-card, .faq-list details { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
   .pricing-photo img, .home-hero-image img, .about-hero-image img { transition: transform .45s ease; }
   @media (hover: hover) {
-    .ride-button:hover, .site-footer-book:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16,43,38,.16); }
+    .ride-button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16,43,38,.16); }
     .site-links a:not(.ride-button):hover::after { transform: scaleX(1); }
     .home-service-grid article:hover, .about-service-grid article:hover, .lagos-guide-grid article:hover, .pricing-card:hover { transform: translateY(-4px); border-color: #b7cbb9; box-shadow: 0 18px 35px rgba(24,60,45,.11); }
     .faq-list details:hover { border-color: #b7cbb9; }
@@ -758,7 +777,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .pricing-hero { grid-template-columns: 1fr; }
   .pricing-inputs { grid-template-columns: 1fr; }
   .about-page { padding-top: 16px; }
-  .about-hero, .about-story, .about-leadership, .about-process { grid-template-columns: 1fr; }
+  .about-hero, .about-story, .about-leadership-profile, .about-process { grid-template-columns: 1fr; }
   .about-hero { gap: 24px; }
   .about-hero-copy { padding-block: 16px 0; }
   .about-hero h1 { font-size: clamp(3rem, 11vw, 4.5rem); }
@@ -770,7 +789,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .about-service-grid { grid-template-columns: 1fr; }
   .about-service-grid h3 { margin-top: 28px; }
   .about-values-grid { grid-template-columns: 1fr; gap: 24px; }
-  .about-leadership-image img { max-height: 460px; }
+  .about-leadership-image { min-height: 0; aspect-ratio: 4 / 4.5; }
+  .about-leadership-image > span { bottom: 20px; left: 24px; }
+  .about-leadership-work-intro { align-items: start; flex-direction: column; }
+  .about-leadership-work-grid { grid-template-columns: 1fr; gap: 22px; }
   .lagos-hero, .lagos-planning { grid-template-columns: 1fr; }
   .lagos-hero-art { border-radius: 80px 16px 16px 16px; }
   .lagos-guide-heading { align-items: start; flex-direction: column; }

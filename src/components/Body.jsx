@@ -111,8 +111,8 @@ const Body = ({ featured = false }) => {
     return (
       <article className="fleet-card fleet-card--carousel fleet-slide" key={vehicle.name} id={isCurrent ? cardId : undefined} aria-live={isCurrent ? "polite" : undefined} aria-hidden={isCurrent ? undefined : true} inert={isCurrent ? undefined : true}>
         <div className="fleet-photo">
-          <div className="fleet-image-frame"><VehicleImage key={`${vehicle.name}-${photo.label}`} src={photo.src} alt={`${vehicle.name}, ${photo.label.toLowerCase()}`} className={photo.isDetail ? "fleet-photo-detail" : ""} loading={featured && !isCurrent ? "lazy" : "eager"} /></div>
-          <div className="fleet-photo-options" aria-label={vehicle.photos.length > 1 ? "Vehicle photo views" : undefined}>{vehicle.photos.length > 1 && vehicle.photos.map((item, photoNumber) => <button key={item.label} type="button" className={photoNumber === (isCurrent ? photoIndex : 0) ? "active" : ""} aria-pressed={photoNumber === (isCurrent ? photoIndex : 0)} onClick={() => setPhotoIndex(photoNumber)}>{item.label}</button>)}</div>
+          <div className="fleet-image-frame"><VehicleImage key={`${vehicle.name}-${photo.src}`} src={photo.src} alt={`${vehicle.name}, ${photo.label.toLowerCase()}`} className={photo.isDetail ? "fleet-photo-detail" : ""} loading={featured && !isCurrent ? "lazy" : "eager"} /></div>
+          {vehicle.photos.length > 1 && <div className="fleet-photo-options" role="group" aria-label="Vehicle photo views">{vehicle.photos.map((item, photoNumber) => <button key={item.label} type="button" className={photoNumber === (isCurrent ? photoIndex : 0) ? "active" : ""} aria-pressed={photoNumber === (isCurrent ? photoIndex : 0)} onClick={() => setPhotoIndex(photoNumber)}>{item.label}</button>)}</div>}
         </div>
         <div className="fleet-details">
           <p className="ride-eyebrow">{vehicle.category} · {slideIndex + 1} / {vehicles.length}</p>
