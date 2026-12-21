@@ -217,10 +217,10 @@ const HomeIntro = ({ isOpening, onEnter, onBookNow }) => {
         />
         <path
           d="m10.4 10.4-1.8 4.5h10.1v-4.9h-7.1c-.5 0-1 .2-1.2.4Zm10.2-.4v4.9h8.1l-2.9-3.2a2 2 0 0 0-1.5-.7z"
-          fill="#193a33"
+          fill="#20242b"
         />
-        <circle cx="12.2" cy="19.1" r="2.5" fill="#193a33" />
-        <circle cx="29.7" cy="19.1" r="2.5" fill="#193a33" />
+        <circle cx="12.2" cy="19.1" r="2.5" fill="#20242b" />
+        <circle cx="29.7" cy="19.1" r="2.5" fill="#20242b" />
         <circle cx="12.2" cy="19.1" r="1" fill="#f6f8fc" />
         <circle cx="29.7" cy="19.1" r="1" fill="#f6f8fc" />
       </svg>

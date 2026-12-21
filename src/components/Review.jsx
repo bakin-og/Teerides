@@ -2,7 +2,7 @@ import { reviews } from "./reviewData";
 import useCarousel from "./useCarousel";
 
 const Review = () => {
-  const { index, move, interaction, manual } = useCarousel(reviews.length, 7000);
+  const { index, move, interaction, manual } = useCarousel(reviews.length, 15000);
 
   return (
     <section className="ride-container ride-review" aria-label="Customer reviews" {...interaction}>

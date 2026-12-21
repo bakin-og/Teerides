@@ -3,8 +3,8 @@ body {
   font-weight: 800;
   padding: 0;
   margin: 0;
-  background-color: #fffdf9;
-  color: #102b26;
+  background-color: var(--color-surface);
+  color: var(--color-night);
 }
 
 .navbar {
@@ -28,14 +28,14 @@ body {
   padding: 10px;
   margin: 15px;
   letter-spacing: 2px;
-  color: #fffdf9;
+  color: var(--color-surface);
   border-top-right-radius: 30px;
   border-bottom-left-radius: 20px;
-  background-color: #9e5139;
+  background-color: var(--color-accent);
 }
 a {
   text-decoration: none;
-  color: #102b26;
+  color: var(--color-night);
 }
 .first {
   word-spacing: 2px;
@@ -45,8 +45,8 @@ a {
   width: 100%;
 }
 .btn {
-  background-color: #9e5139;
-  color: #fffdf9;
+  background-color: var(--color-accent);
+  color: var(--color-surface);
   border-top-left-radius: 20px;
   border-bottom-right-radius: 20px;
   border-style: dashed;
@@ -56,23 +56,23 @@ a {
 }
 @keyframes btn {
   0% {
-    background-color: #9e5139;
+    background-color: var(--color-accent);
   }
   25% {
-    background-color: #102b26;
-    color: #fffdf9;
+    background-color: var(--color-night);
+    color: var(--color-surface);
   }
   50% {
-    background-color: #fffdf9;
-    color: #9e5139;
+    background-color: var(--color-surface);
+    color: var(--color-accent);
   }
   100% {
-    background-color: #9e5139;
-    color: #fffdf9;
+    background-color: var(--color-accent);
+    color: var(--color-surface);
   }
 }
 .premium {
-  color: #9e5139;
+  color: var(--color-accent);
 }
 .img6 {
   width: 100%;
@@ -83,10 +83,10 @@ a {
   text-align: center;
   word-spacing: 2px;
   border-style: dotted;
-  border-color: #9e5139;
+  border-color: var(--color-accent);
 }
 .list-group-item:hover {
-  box-shadow: 0px 0px 30px 0px #9e5139;
+  box-shadow: 0px 0px 30px 0px var(--color-accent);
 }
 small {
   display: flex;
@@ -100,14 +100,14 @@ small {
   text-align: center;
   letter-spacing: 2px;
   word-spacing: 4px;
-  background-color: #102b26;
-  color: #fffdf9;
+  background-color: var(--color-night);
+  color: var(--color-surface);
 }
 .whodiv,
 .whatdiv,
 .whydiv,
 .muchdiv {
-  box-shadow: 0px 0px 10px 2px #fffdf9;
+  box-shadow: 0px 0px 10px 2px var(--color-surface);
   padding: 20px;
 }
 .whodiv:hover {
@@ -136,13 +136,13 @@ small {
 }
 .tablediv {
   text-align: center;
-  color: #9e5139;
+  color: var(--color-accent);
   letter-spacing: 1px;
   padding: 30px;
 }
 .luxbtn {
-  background-color: #fffdf9;
-  color: #9e5139;
+  background-color: var(--color-surface);
+  color: var(--color-accent);
   padding: 10px;
 }
 .book {
@@ -151,63 +151,63 @@ small {
   align-items: center;
 }
 .bestsellerdiv {
-  background-color: #193a33;
+  background-color: var(--color-ink);
   background-image: url("/tee-rides-logo.svg");
   background-size: 80px 80px;
   background-position: top right;
   background-repeat: no-repeat;
-  color: #fffdf9;
+  color: var(--color-surface);
   background-attachment: fixed;
 }
 
 .card:hover {
-  box-shadow: 0px 0px 5px 0px #102b26;
-  color: #9e5139;
+  box-shadow: 0px 0px 5px 0px var(--color-night);
+  color: var(--color-accent);
   font-weight: bold;
   transform: scale(1.02);
   transition: all 0.3s ease-in-out;
 }
 
 .figure {
-  box-shadow: 0px 0px 0px 5px #fffdf9;
+  box-shadow: 0px 0px 0px 5px var(--color-surface);
 }
 .figure-caption {
-  box-shadow: 0px 0px 20px 0px #102b26;
+  box-shadow: 0px 0px 20px 0px var(--color-night);
   padding: 10px;
-  color: #102b26;
+  color: var(--color-night);
 }
 .figure > img {
   width: 100%;
   height: 40vh;
 }
 .card-img-top {
-  border: 1px solid #9e5139;
+  border: 1px solid var(--color-accent);
   height: 300px;
   width: 100%;
 }
 .featured {
-  box-shadow: 0px 0px 10px 0px #102b26;
+  box-shadow: 0px 0px 10px 0px var(--color-night);
 }
 .third {
-  background-color: #193a33;
+  background-color: var(--color-ink);
   background-image: url("/tee-rides-logo.svg");
   background-size: 80px 80px;
   background-position: top right;
   background-repeat: no-repeat;
-  color: #fffdf9;
+  color: var(--color-surface);
 }
 .thirdimg > img {
   padding: 10px;
-  box-shadow: 0px 0px 10px 0px #102b26;
+  box-shadow: 0px 0px 10px 0px var(--color-night);
 }
 .review {
   margin-bottom: 30px;
 }
 
 .revmain {
-  background-color: #fffdf9;
+  background-color: var(--color-surface);
   padding: 20px;
-  box-shadow: 0px 0px 10px 0px #102b26;
+  box-shadow: 0px 0px 10px 0px var(--color-night);
 }
 
 .divyusuf {
@@ -217,7 +217,7 @@ small {
 .divyusuf:hover {
   transform: scale(1.05);
   transition: all 0.3s ease-in-out;
-  color: #9e5139;
+  color: var(--color-accent);
 }
 .divolly {
   padding: 20px;
@@ -225,7 +225,7 @@ small {
 .divolly:hover {
   transform: scale(1.05);
   transition: all 0.3s ease-in-out;
-  color: #9e5139;
+  color: var(--color-accent);
 }
 .divtaiwo {
   padding: 20px;
@@ -233,33 +233,33 @@ small {
 .divtaiwo:hover {
   transform: scale(1.05);
   transition: all 0.3s ease-in-out;
-  color: #9e5139;
+  color: var(--color-accent);
 }
 .client1, .client2, .client3{
   width: 100%;
   height: 300px;
 }
 .faq {
-  box-shadow: 0px 0px 10px 0px #102b26;
+  box-shadow: 0px 0px 10px 0px var(--color-night);
   font-weight: bold;
 }
 .faqimg {
   width: 100%;
 }
 .freq {
-  color: #9e5139;
+  color: var(--color-accent);
   text-align: center;
 }
 .divservices {
-  box-shadow: 0px 0px 10px 0px #102b26;
-  color: #9e5139;
+  box-shadow: 0px 0px 10px 0px var(--color-night);
+  color: var(--color-accent);
   padding: 10px;
 }
 .services {
   margin: 10px;
 }
 button {
-  background-color: #9e5139;
+  background-color: var(--color-accent);
   border-radius: 50px;
   padding: 8px;
   animation-name: button;
@@ -268,23 +268,23 @@ button {
 }
 @keyframes button {
   0% {
-    background-color: #9e5139;
+    background-color: var(--color-accent);
   }
   25% {
-    background-color: #102b26;
-    color: #fffdf9;
+    background-color: var(--color-night);
+    color: var(--color-surface);
   }
   50% {
-    background-color: #fffdf9;
-    color: #9e5139;
+    background-color: var(--color-surface);
+    color: var(--color-accent);
   }
   100% {
-    background-color: #9e5139;
-    color: #fffdf9;
+    background-color: var(--color-accent);
+    color: var(--color-surface);
   }
 }
 a {
-  color: #fffdf9;
+  color: var(--color-surface);
 }
 .partner {
   background-image: url("./images/benzcle.jpg");
@@ -295,12 +295,12 @@ a {
   background-image: url("./images/cs35 plus.png");
   background-size: cover;
   background-position: center;
-  background-color: #102b26;
+  background-color: var(--color-night);
 }
 .save {
-  color: #fffdf9;
+  color: var(--color-surface);
   padding: 50px;
-  box-shadow: 0px 0px 5px 0px #fffdf9;
+  box-shadow: 0px 0px 5px 0px var(--color-surface);
 }
 .benzcle > img,
 .prado > img,
@@ -311,8 +311,8 @@ a {
   height: 200px;
 }
 .footcontainer {
-  background-color: #102b26;
-  color: #fffdf9;
+  background-color: var(--color-night);
+  color: var(--color-surface);
   padding: 20px;
 }
 .copywright {
@@ -326,7 +326,7 @@ a {
   z-index: 1000;
 }
 .aboutus h1 {
-  color: #9e5139;
+  color: var(--color-accent);
   text-align: center;
 }
 .ceo > img {
@@ -343,15 +343,15 @@ a {
   background-size: cover;
   background-position: center;
   padding: 20px;
-  background-color: #102b26;
+  background-color: var(--color-night);
 }
 .lagosave {
-  color: #fffdf9;
+  color: var(--color-surface);
   padding: 20px;
-  box-shadow: 0px 0px 20px 0px #fffdf9;
+  box-shadow: 0px 0px 20px 0px var(--color-surface);
 }
 .teeridesdifference {
-  box-shadow: 0px 0px 10px 0px #102b26;
+  box-shadow: 0px 0px 10px 0px var(--color-night);
   padding: 30px;
   margin-top: 50px;
 }
@@ -396,7 +396,7 @@ a {
   #map {
     width: 100%;
     height: 400px;
-    box-shadow: 0px 0px 10px 0px #102b26;
+    box-shadow: 0px 0px 10px 0px var(--color-night);
   }
 }
 @media screen and (min-width: 992px) {
@@ -406,11 +406,11 @@ a {
   .navbar {
     display: flex;
     padding: 2px;
-    background-color: #9e5139;
+    background-color: var(--color-accent);
     border-radius: 10px;
   }
   .navbar-nav > a {
-    color: #fffdf9;
+    color: var(--color-surface);
     padding: 20px;
   }
   .collapse {
@@ -422,7 +422,7 @@ a {
     padding: 30px;
   }
   .carent {
-    color: #fffdf9;
+    color: var(--color-surface);
   }
   .logo {
     width: 100px;
@@ -619,9 +619,9 @@ a {
     margin-top: 50px;
   }
   .ceo > img {
-    border: 10px solid #fffdf9;
+    border: 10px solid var(--color-surface);
     border-radius: 50%;
-    box-shadow: 0px 0px 3px 0px #9e5139;
+    box-shadow: 0px 0px 3px 0px var(--color-accent);
     width: 400px;
   }
   .aboutcontact {
@@ -687,6 +687,6 @@ a {
   #map {
     width: 100%;
     height: 400px;
-    box-shadow: 0px 0px 10px 0px #102b26;
+    box-shadow: 0px 0px 10px 0px var(--color-night);
   }
 }
