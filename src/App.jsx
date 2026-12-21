@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useState } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import Nav from "./components/Nav";
 import HomeIntro from "./components/HomeIntro";
@@ -41,28 +41,8 @@ class PageLoadBoundary extends Component {
 }
 
 const PageRoutes = () => {
-  const { pathname } = useLocation();
-  const mainRef = useRef(null);
-
-  useEffect(() => {
-    const main = mainRef.current;
-    if (!main || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("motion-reveal");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05 });
-
-    main.querySelectorAll(".home-welcome, .home-section-heading, .home-service-grid article, .ride-section-heading, .home-how, .ride-review, .home-faq, .about-story, .about-section-heading, .about-service-grid article, .about-values-grid article, .about-leadership, .about-next, .lagos-guide-heading, .lagos-guide-grid article, .lagos-planning, .lagos-next, .pricing-selector, .pricing-results-heading, .escort-pricing, .booking-form, .contact-form-card, .site-footer-intro").forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, [pathname]);
-
   return (
-    <div ref={mainRef}>
+    <div>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -89,29 +69,20 @@ const App = () => {
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
   const [introDismissed, setIntroDismissed] = useState(() => pathname !== "/" || Boolean(hash));
-  const [introOpening, setIntroOpening] = useState(false);
-  const introTimer = useRef(null);
   const showIntro = pathname === "/" && !introDismissed;
 
-  useEffect(() => () => window.clearTimeout(introTimer.current), []);
-
-  const enterSite = () => {
-    if (introOpening) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setIntroDismissed(true);
-      return;
-    }
-
-    setIntroOpening(true);
-    introTimer.current = window.setTimeout(() => setIntroDismissed(true), 1200);
-  };
+  useEffect(() => {
+    if (!showIntro) return;
+    Promise.all([import("./components/Home"), import("./components/Rent")]).catch((error) => {
+      console.error("Unable to preload the home or booking page.", error);
+    });
+  }, [showIntro]);
 
   return (
     <>
       {showIntro ? (
         <HomeIntro
-          isOpening={introOpening}
-          onEnter={enterSite}
+          onEnter={() => setIntroDismissed(true)}
           onBookNow={() => {
             setIntroDismissed(true);
             navigate("/checkout");

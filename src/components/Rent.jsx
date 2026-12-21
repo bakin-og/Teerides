@@ -142,7 +142,7 @@ const BookingForm = ({ search }) => {
 
 const Rent = () => {
   const { search } = useLocation();
-  return <><div className="booking-arrival" key={search}><div className="booking-arrival-glow" aria-hidden="true" /><BookingForm search={search} /></div><Footer /></>;
+  return <><div key={search}><BookingForm search={search} /></div><Footer /></>;
 };
 
 export default Rent;

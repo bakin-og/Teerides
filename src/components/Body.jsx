@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link } from "react-router-dom";
 import { fleetVehicles } from "./vehicleData";
@@ -15,38 +15,54 @@ const filters = [
   ["pickup", "Pickups"],
 ];
 
+const AUTOPLAY_DELAY = 10_000;
+
 const Body = ({ featured = false }) => {
   const [filter, setFilter] = useState("all");
   const [index, setIndex] = useState(0);
   const [photoIndex, setPhotoIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const vehicles = featured ? fleetVehicles.slice(0, 5) : fleetVehicles.filter((vehicle) => filter === "all" || vehicle.filters.includes(filter));
   const cardId = featured ? "featured-vehicle" : "fleet-vehicle";
-
-  const changeFilter = (value) => {
-    setFilter(value);
-    setIndex(0);
-    setPhotoIndex(0);
-  };
-  const move = (offset) => {
-    setIndex((current) => Math.min(Math.max(current + offset, 0), vehicles.length - 1));
-    setPhotoIndex(0);
-  };
-  const canGo = (direction) => index + direction >= 0 && index + direction < vehicles.length;
 
   // Drag state lives in refs and a CSS variable so dragging never re-renders React.
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const dragRef = useRef(null);
   const frameRef = useRef(0);
+  const animationRef = useRef(null);
   const setOffset = (dx) => trackRef.current?.style.setProperty("--dx", `${dx}px`);
 
+  const changeFilter = (value) => {
+    animationRef.current?.cancel();
+    animationRef.current = null;
+    cancelAnimationFrame(frameRef.current);
+    frameRef.current = 0;
+    dragRef.current = null;
+    viewportRef.current?.classList.remove("is-dragging");
+    setOffset(0);
+    setFilter(value);
+    setIndex(0);
+    setPhotoIndex(0);
+  };
+  const move = useCallback((offset, wrap = false) => {
+    setIndex((current) => wrap
+      ? (current + offset + vehicles.length) % vehicles.length
+      : Math.min(Math.max(current + offset, 0), vehicles.length - 1));
+    setPhotoIndex(0);
+  }, [vehicles.length]);
+  const canGo = (direction) => index + direction >= 0 && index + direction < vehicles.length;
+
   // Slides the track one card across, then swaps the data and re-centres the track without a visible jump.
-  const go = (direction, startDx = 0) => {
+  const go = useCallback((direction, startDx = 0, wrap = false) => {
     const track = trackRef.current;
     const viewport = viewportRef.current;
-    if (!track || !viewport || dragRef.current?.busy || !canGo(direction)) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      move(direction);
+    if (!track || !viewport || dragRef.current || (!wrap && (index + direction < 0 || index + direction >= vehicles.length))) return;
+    if (reducedMotion) {
+      move(direction, wrap);
       return;
     }
     dragRef.current = { busy: true };
@@ -55,14 +71,36 @@ const Body = ({ featured = false }) => {
       [{ transform: `translate3d(calc(-100% / 3 + ${startDx}px), 0, 0)` }, { transform: `translate3d(calc(-100% / 3 + ${-direction * width}px), 0, 0)` }],
       { duration: 480, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" },
     );
+    animationRef.current = slide;
     slide.onfinish = () => {
       // Commit the new center slide before removing the animation to avoid a visible jump.
-      flushSync(() => move(direction));
+      flushSync(() => move(direction, wrap));
       slide.cancel();
+      animationRef.current = null;
       setOffset(0);
       dragRef.current = null;
     };
-  };
+  }, [index, move, reducedMotion, vehicles.length]);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = (event) => setReducedMotion(event.matches);
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (paused || hovered || focused || reducedMotion || vehicles.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !dragRef.current) go(1, 0, index === vehicles.length - 1);
+    }, AUTOPLAY_DELAY);
+    return () => window.clearInterval(timer);
+  }, [focused, go, hovered, index, paused, reducedMotion, vehicles.length]);
+
+  useEffect(() => () => {
+    animationRef.current?.cancel();
+    cancelAnimationFrame(frameRef.current);
+  }, []);
 
   const startDrag = (event) => {
     if (event.button > 0 || event.target.closest("a, button") || dragRef.current?.busy) return;
@@ -104,12 +142,12 @@ const Body = ({ featured = false }) => {
     go(direction, drag.dx);
   };
 
-  const renderSlide = (vehicle, slideIndex) => {
+  const renderSlide = (vehicle, slideIndex, key = vehicle.name) => {
     const isCurrent = slideIndex === index;
     const photo = vehicle.photos[isCurrent ? photoIndex : 0] ?? vehicle.photos[0];
     const rate = getStartingBookingRate(vehicle.name);
     return (
-      <article className="fleet-card fleet-card--carousel fleet-slide" key={vehicle.name} id={isCurrent ? cardId : undefined} aria-live={isCurrent ? "polite" : undefined} aria-hidden={isCurrent ? undefined : true} inert={isCurrent ? undefined : true}>
+      <article className="fleet-card fleet-card--carousel fleet-slide" key={key} id={isCurrent ? cardId : undefined} aria-live={isCurrent ? (paused || hovered || focused || reducedMotion ? "polite" : "off") : undefined} aria-hidden={isCurrent ? undefined : true} inert={isCurrent ? undefined : true}>
         <div className="fleet-photo">
           <div className="fleet-image-frame"><VehicleImage key={`${vehicle.name}-${photo.src}`} src={photo.src} alt={`${vehicle.name}, ${photo.label.toLowerCase()}`} className={photo.isDetail ? "fleet-photo-detail" : ""} loading={featured && !isCurrent ? "lazy" : "eager"} /></div>
           {vehicle.photos.length > 1 && <div className="fleet-photo-options" role="group" aria-label="Vehicle photo views">{vehicle.photos.map((item, photoNumber) => <button key={item.label} type="button" className={photoNumber === (isCurrent ? photoIndex : 0) ? "active" : ""} aria-pressed={photoNumber === (isCurrent ? photoIndex : 0)} onClick={() => setPhotoIndex(photoNumber)}>{item.label}</button>)}</div>}
@@ -128,7 +166,21 @@ const Body = ({ featured = false }) => {
   };
 
   return (
-    <section className="ride-section">
+    <section className="ride-section"
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "touch") setHovered(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "touch") setHovered(false);
+      }}
+      onFocusCapture={(event) => {
+        setFocused(true);
+        if (event.target.matches(":focus-visible")) setPaused(true);
+      }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
+    >
       <div className="ride-container">
         <p className="ride-eyebrow">{featured ? "Explore the collection" : "The full collection"}</p>
         <div className="ride-section-heading">
@@ -147,10 +199,16 @@ const Body = ({ featured = false }) => {
           <div ref={trackRef} className="fleet-track">
             {index > 0 ? renderSlide(vehicles[index - 1], index - 1) : <div className="fleet-slide fleet-slide--empty" key="start" />}
             {renderSlide(vehicles[index], index)}
-            {index < vehicles.length - 1 ? renderSlide(vehicles[index + 1], index + 1) : <div className="fleet-slide fleet-slide--empty" key="end" />}
+            {index < vehicles.length - 1 ? renderSlide(vehicles[index + 1], index + 1) : vehicles.length > 1 ? renderSlide(vehicles[0], 0, `wrap-${vehicles[0].name}`) : <div className="fleet-slide fleet-slide--empty" key="end" />}
           </div>
         </div>
-        {vehicles.length > 1 && <p className="fleet-swipe-hint" aria-hidden="true"><span>←</span> Drag or swipe the car to browse <span>→</span></p>}
+        {vehicles.length > 1 && <div className="fleet-playback">
+          <p className="fleet-swipe-hint" aria-hidden="true"><span>←</span> Drag or swipe the car to browse <span>→</span></p>
+          {!reducedMotion && <button type="button" className="fleet-autoplay-toggle" onClick={() => {
+            if (paused) setFocused(false);
+            setPaused(!paused);
+          }}>{paused ? "Resume autoplay" : "Pause autoplay"}</button>}
+        </div>}
         <p className="ride-disclaimer">Prices are estimates and subject to confirmation. Passenger capacity and availability should be confirmed with our team.</p>
       </div>
     </section>

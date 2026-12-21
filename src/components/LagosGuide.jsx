@@ -124,10 +124,10 @@ const places = [
 ];
 
 const stays = [
-  { area: "Victoria Island", detail: "A lively Island base for dining, business and evenings out." },
-  { area: "Ikoyi", detail: "A residential setting for a more relaxed Island stay." },
-  { area: "Lekki", detail: "A good starting point for galleries, dining and the peninsula." },
-  { area: "Ikeja", detail: "A mainland base for music, local life and airport journeys." },
+  { area: "Victoria Island", label: "DINING & BUSINESS", detail: "A lively Island base for dining, business and evenings out." },
+  { area: "Ikoyi", label: "RELAXED ISLAND STAY", detail: "A residential setting for a more relaxed Island stay." },
+  { area: "Lekki", label: "GALLERIES & DINING", detail: "A good starting point for galleries, dining and the peninsula." },
+  { area: "Ikeja", label: "MUSIC & AIRPORT", detail: "A mainland base for music, local life and airport journeys." },
 ];
 
 const shortlets = [
@@ -184,10 +184,10 @@ const LagosGuide = () => (
           <p>From gallery walls and forest trails to seaside afternoons and stories that deserve to be remembered, every stop reveals a different side of the city.</p>
         </div>
         <div className="discover-place-grid">
-          {places.map((place, index) => (
+          {places.map((place) => (
             <article className="discover-place" key={place.name}>
               <div className="discover-place-art">
-                <span>{String(index + 1).padStart(2, "0")} / LAGOS</span>
+                <span>{place.category.split(" / ")[1]}</span>
                 <img src={place.image} alt="" loading="lazy" decoding="async" />
               </div>
               <div className="discover-place-content">
@@ -210,9 +210,9 @@ const LagosGuide = () => (
           <p>Not sure where to begin? Choose a mood, group nearby stops and make the journey your own.</p>
         </div>
         <div className="discover-itinerary-grid">
-          <article><span>01 / THE ISLAND</span><h3>Art, heritage & a good meal</h3><p>Explore the stories of Onikan at the J. Randle Centre and National Museum, then head towards Victoria Island for food or a performance at Terra Kulture.</p></article>
-          <article><span>02 / LEKKI</span><h3>Creative finds & coastal air</h3><p>Begin with the colours of Nike Art Gallery, browse the crafts market, then make time for an afternoon by the water at Elegushi Beach.</p></article>
-          <article><span>03 / THE MAINLAND</span><h3>Green spaces & Afrobeat</h3><p>Take a breather at Ndubuisi Kanu Park, discover Fela Kuti’s story at Kalakuta Museum and check what is on at the New Afrika Shrine.</p></article>
+          <article><span>THE ISLAND</span><h3>Art, heritage & a good meal</h3><p>Explore the stories of Onikan at the J. Randle Centre and National Museum, then head towards Victoria Island for food or a performance at Terra Kulture.</p></article>
+          <article><span>LEKKI</span><h3>Creative finds & coastal air</h3><p>Begin with the colours of Nike Art Gallery, browse the crafts market, then make time for an afternoon by the water at Elegushi Beach.</p></article>
+          <article><span>THE MAINLAND</span><h3>Green spaces & Afrobeat</h3><p>Take a breather at Ndubuisi Kanu Park, discover Fela Kuti’s story at Kalakuta Museum and check what is on at the New Afrika Shrine.</p></article>
         </div>
         <p className="discover-note">These are ideas, not fixed schedules. Allow for Lagos traffic and confirm opening times and event details.</p>
       </section>
@@ -224,9 +224,9 @@ const LagosGuide = () => (
             <p>Every neighbourhood has its own rhythm. Explore Airbnb stays in an area that fits your plans, then check the listing details before you book.</p>
           </div>
           <div className="discover-stay-grid">
-            {stays.map((stay, index) => (
+            {stays.map((stay) => (
               <article className="discover-stay" key={stay.area}>
-                <span>0{index + 1} / STAY</span>
+                <span>{stay.label}</span>
                 <h3>{stay.area}</h3>
                 <p>{stay.detail}</p>
                 <a href={`https://www.airbnb.com/s/${encodeURIComponent(`${stay.area}, Lagos, Nigeria`)}/homes`} target="_blank" rel="noopener noreferrer">Explore stays on Airbnb <span aria-hidden="true">↗</span><span className="discover-sr-only"> in {stay.area} (opens in a new tab)</span></a>
@@ -261,9 +261,9 @@ const LagosGuide = () => (
       <section className="ride-container discover-tips" aria-labelledby="discover-tips-title">
         <div><p className="ride-eyebrow">Travel thoughtfully</p><h2 id="discover-tips-title">A little planning goes a long way.</h2></div>
         <div className="discover-tip-grid">
-          <article><span>01</span><h3>Leave room for traffic</h3><p>Give yourself extra time between stops, especially for airport journeys and appointments.</p></article>
-          <article><span>02</span><h3>Group your stops</h3><p>Explore nearby places together to spend more time enjoying the city and less time on the road.</p></article>
-          <article><span>03</span><h3>Check before you go</h3><p>Confirm opening times and event schedules, and review accommodation details and location before booking.</p></article>
+          <article><span>ON THE ROAD</span><h3>Leave room for traffic</h3><p>Give yourself extra time between stops, especially for airport journeys and appointments.</p></article>
+          <article><span>BETWEEN STOPS</span><h3>Group your stops</h3><p>Explore nearby places together to spend more time enjoying the city and less time on the road.</p></article>
+          <article><span>BEFORE YOU GO</span><h3>Check before you go</h3><p>Confirm opening times and event schedules, and review accommodation details and location before booking.</p></article>
         </div>
       </section>
 

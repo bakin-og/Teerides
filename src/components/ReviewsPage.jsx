@@ -17,7 +17,7 @@ const ReviewsPage = () => (
           <div className="reviews-hero-note"><span aria-hidden="true">✦</span><p>Real words.<br />Thoughtful journeys.</p></div>
         </div>
         <div className="reviews-hero-feature">
-          <div className="reviews-feature-top"><span>In their words</span><span aria-hidden="true">01 / {String(reviews.length).padStart(2, "0")}</span></div>
+          <div className="reviews-feature-top"><span>In their words</span><span>Featured review</span></div>
           <span className="reviews-quote-mark" aria-hidden="true">“</span>
           <blockquote>
             <p>“{reviews[0].text}”</p>
@@ -36,9 +36,9 @@ const ReviewsPage = () => (
           <p>From feeling comfortable on the road to finding a ride that fits the budget, each experience is a little different. Here’s what these customers shared.</p>
         </div>
         <div className="reviews-stories-grid">
-          {reviews.map((review, index) => (
+          {reviews.map((review) => (
             <article className="reviews-story" key={review.name}>
-              <div className="reviews-story-top"><span>{review.topic}</span><span aria-hidden="true">{String(index + 1).padStart(2, "0")} / {String(reviews.length).padStart(2, "0")}</span></div>
+              <div className="reviews-story-top"><span>{review.topic}</span></div>
               <span className="reviews-story-quote" aria-hidden="true">“</span>
               <blockquote><p>“{review.text}”</p></blockquote>
               <div className="reviews-story-person">

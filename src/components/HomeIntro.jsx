@@ -149,7 +149,7 @@ const getCurrentForecast = (payload) => {
   };
 };
 
-const HomeIntro = ({ isOpening, onEnter, onBookNow }) => {
+const HomeIntro = ({ onEnter, onBookNow }) => {
   const [now, setNow] = useState(() => new Date());
   const [weather, setWeather] = useState(null);
   const [weatherStatus, setWeatherStatus] = useState("loading");
@@ -159,11 +159,11 @@ const HomeIntro = ({ isOpening, onEnter, onBookNow }) => {
 
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key === "Escape" && !isOpening) onEnter();
+      if (event.key === "Escape") onEnter();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpening, onEnter]);
+  }, [onEnter]);
 
   useEffect(() => {
     const clockInterval = window.setInterval(() => setNow(new Date()), 30_000);
@@ -198,11 +198,10 @@ const HomeIntro = ({ isOpening, onEnter, onBookNow }) => {
 
   return (
     <section
-      className={`home-intro${isOpening ? " is-opening" : ""}`}
+      className="home-intro"
       role="dialog"
       aria-modal="true"
       aria-labelledby="home-intro-title"
-      aria-busy={isOpening}
     >
       <div className="home-intro-perimeter" aria-hidden="true" />
       <svg
@@ -247,7 +246,6 @@ const HomeIntro = ({ isOpening, onEnter, onBookNow }) => {
             className="home-intro-cta"
             type="button"
             onClick={onBookNow}
-            disabled={isOpening}
             autoFocus
           >
             Book now <span aria-hidden="true">→</span>
@@ -256,7 +254,6 @@ const HomeIntro = ({ isOpening, onEnter, onBookNow }) => {
             className="home-intro-skip"
             type="button"
             onClick={onEnter}
-            disabled={isOpening}
           >
             Explore the site
           </button>

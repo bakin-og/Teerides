@@ -25,7 +25,7 @@ const About = () => (
 
       <section className="ride-container about-story" id="our-story" aria-labelledby="about-story-title">
         <div className="about-story-heading">
-          <p className="ride-eyebrow">01 / Our story</p>
+          <p className="ride-eyebrow">Our story</p>
           <h2 id="about-story-title">More than getting from A to B.</h2>
         </div>
         <div className="about-story-copy">
@@ -39,13 +39,13 @@ const About = () => (
       <section className="about-services-band" aria-labelledby="about-services-title">
         <div className="ride-container">
           <div className="about-section-heading">
-            <div><p className="ride-eyebrow">02 / How we can help</p><h2 id="about-services-title">Different plans.<br />The right ride.</h2></div>
+            <div><p className="ride-eyebrow">How we can help</p><h2 id="about-services-title">Different plans.<br />The right ride.</h2></div>
             <p>From a quick arrival to a longer journey, find an option that fits your day.</p>
           </div>
           <div className="about-service-grid">
-            <article><span>01 <span aria-hidden="true">/</span> ARRIVE</span><h3>Airport pickups</h3><p>Start your visit with a ride from the airport and share your arrival details with our team.</p><Link to="/pricing">Explore services <span aria-hidden="true">↗</span></Link></article>
-            <article><span>02 <span aria-hidden="true">/</span> MOVE</span><h3>City & day hire</h3><p>Make room for meetings, occasions and time around Lagos with 12- or 24-hour options.</p><Link to="/pricing">Compare your options <span aria-hidden="true">↗</span></Link></article>
-            <article><span>03 <span aria-hidden="true">/</span> DISCOVER</span><h3>Beyond Lagos</h3><p>Going farther? Tell us where you’re headed and discuss an inter-state journey with our team.</p><Link to="/contact#contact-details">Talk to the team <span aria-hidden="true">↗</span></Link></article>
+            <article><span>AIRPORT ARRIVALS</span><h3>Airport pickups</h3><p>Start your visit with a ride from the airport and share your arrival details with our team.</p><Link to="/pricing">Explore services <span aria-hidden="true">↗</span></Link></article>
+            <article><span>AROUND THE CITY</span><h3>City & day hire</h3><p>Make room for meetings, occasions and time around Lagos with 12- or 24-hour options.</p><Link to="/pricing">Compare your options <span aria-hidden="true">↗</span></Link></article>
+            <article><span>INTER-STATE TRAVEL</span><h3>Beyond Lagos</h3><p>Going farther? Tell us where you’re headed and discuss an inter-state journey with our team.</p><Link to="/contact#contact-details">Talk to the team <span aria-hidden="true">↗</span></Link></article>
           </div>
           <p className="ride-disclaimer">Vehicle availability, service details and final prices are confirmed by our team.</p>
         </div>
@@ -53,7 +53,7 @@ const About = () => (
 
       <section className="ride-container about-values" aria-labelledby="about-values-title">
         <div className="about-section-heading">
-          <div><p className="ride-eyebrow">03 / Our approach</p><h2 id="about-values-title">The details make<br />the difference.</h2></div>
+          <div><p className="ride-eyebrow">Our approach</p><h2 id="about-values-title">The details make<br />the difference.</h2></div>
           <p>We focus on the things that help you feel informed and comfortable making your plans.</p>
         </div>
         <div className="about-values-grid">
@@ -93,7 +93,7 @@ const About = () => (
       </section>
 
       <section className="ride-container about-process" aria-labelledby="about-process-title">
-        <div><p className="ride-eyebrow">04 / Planning your ride</p><h2 id="about-process-title">Simple steps, better journeys.</h2><p>Start with your plans. We’ll help you work out the rest.</p><Link className="ride-text-link" to="/cars#vehicle-fleet">Explore the fleet <span aria-hidden="true">↗</span></Link></div>
+        <div><p className="ride-eyebrow">Planning your ride</p><h2 id="about-process-title">Simple steps, better journeys.</h2><p>Start with your plans. We’ll help you work out the rest.</p><Link className="ride-text-link" to="/cars#vehicle-fleet">Explore the fleet <span aria-hidden="true">↗</span></Link></div>
         <ol>
           <li><span>01</span><div><h3>Find your ride</h3><p>Explore the fleet and choose a vehicle and service that suit your trip.</p></div></li>
           <li><span>02</span><div><h3>Share your plans</h3><p>Add your date, pickup and journey details to your booking request.</p></div></li>
