@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import car from "../images/benzcle.jpg";
 import prado from "../images/prado25.jpg";
@@ -17,26 +16,13 @@ const heroSlides = [
 ];
 
 const HomeHeroGallery = () => {
-  const { index, move: moveSlide, interaction } = useCarousel(heroSlides.length, 6500);
-  const [announcement, setAnnouncement] = useState("");
-
-  const move = (offset) => {
-    const next = (index + offset + heroSlides.length) % heroSlides.length;
-    moveSlide(offset);
-    setAnnouncement(`${heroSlides[next].name}, ${next + 1} of ${heroSlides.length}`);
-  };
+  const { index, interaction } = useCarousel(heroSlides.length, 6500);
   const slide = heroSlides[index];
 
   return (
     <div className="home-hero-image" aria-label="Featured vehicles" {...interaction}>
       <img key={`image-${slide.name}`} src={slide.image} alt={`${slide.name} in the Tee Rides collection`} />
       <div className="home-hero-image-caption" key={`caption-${slide.name}`}><span>{slide.name}</span><strong>{slide.label}</strong></div>
-      <div className="home-gallery-controls" aria-label="Featured vehicle controls">
-        <button type="button" aria-label="Previous featured vehicle" onClick={() => move(-1)}>←</button>
-        <span aria-hidden="true">{String(index + 1).padStart(2, "0")} / {String(heroSlides.length).padStart(2, "0")}</span>
-        <button type="button" aria-label="Next featured vehicle" onClick={() => move(1)}>→</button>
-      </div>
-      <span className="home-gallery-status" role="status" aria-live="polite">{announcement}</span>
     </div>
   );
 };

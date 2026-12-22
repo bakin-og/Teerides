@@ -634,11 +634,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .home-hero-image-caption { position: absolute; z-index: 1; bottom: 30px; left: 30px; right: 30px; display: grid; gap: 6px; color: white; }
 .home-hero-image-caption span { color: var(--color-accent-soft); font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .home-hero-image-caption strong { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.6rem; font-weight: 600; }
-.home-gallery-controls { position: absolute; z-index: 2; top: 24px; right: 24px; display: flex; align-items: center; gap: 7px; padding: 6px; border: 1px solid rgba(255,252,247,.35); border-radius: 999px; background: rgba(20,25,31,.8); color: var(--color-surface); }
-.home-gallery-controls button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255,252,247,.35); border-radius: 50%; background: transparent; color: var(--color-surface); font-size: 1.15rem; cursor: pointer; }
-.home-gallery-controls button:hover { background: var(--color-accent-soft); border-color: var(--color-accent-soft); color: var(--color-ink); }
-.home-gallery-controls > span { padding-inline: 5px; font-size: .72rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.home-gallery-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .home-welcome { display: grid; grid-template-columns: .9fr 1fr; gap: clamp(32px, 8vw, 110px); padding-block: clamp(75px, 9vw, 120px); }
 .home-welcome .ride-eyebrow { margin: 0 0 16px; }
 .home-welcome h2 { max-width: 470px; margin: 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
@@ -670,7 +665,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: no-preference) {
   .fleet-navigation-arrows button, .fleet-photo-options button { transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
   .fleet-image-frame img { transition: transform .35s ease; }
-  .home-gallery-controls button { transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
   .ride-button, .home-intro-actions button { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
   .ride-button:active, .home-intro-actions button:active { transform: scale(.98); }
   .ride-field input, .ride-field select, .contact-field input, .contact-field textarea { transition: border-color .2s ease, box-shadow .2s ease; }
@@ -688,7 +682,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .pricing-card:hover .pricing-photo img, .home-hero-image:hover img, .about-hero-image:hover img { transform: scale(1.035); }
     .fleet-navigation-arrows button:hover { transform: translateY(-2px); }
     .fleet-photo-options button:hover { border-color: var(--color-accent); }
-    .home-gallery-controls button:hover { transform: scale(1.08); }
   }
 }
 @media (max-width: 1024px) {
@@ -779,7 +772,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .home-hero h1 { font-size: clamp(2.65rem, 10vw, 4rem); }
   .home-hero-note { margin-top: 32px; }
   .home-hero-image { margin: 0 14px 14px; border-radius: 90px 12px 12px 12px; }
-  .home-gallery-controls { top: 16px; right: 16px; }
   .home-hero-image { min-height: 280px; height: clamp(280px, 65vw, 380px); }
   .home-section-heading { align-items: start; flex-direction: column; }
   .home-service-grid { grid-template-columns: 1fr; }
