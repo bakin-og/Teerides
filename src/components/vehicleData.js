@@ -118,7 +118,7 @@ export const fleetVehicles = [
     image: prado25,
     photos: singlePhotoViews(prado25),
     description:
-      "A versatile companion for airport transfers, city bookings, and road trips.",
+      "A versatile SUV for airport transfers, days around Lagos and road trips beyond the city.",
   },
   {
     name: "Dodge",
@@ -154,7 +154,7 @@ export const fleetVehicles = [
       filters: ["suv", "premium"],
       image: rangeRoverVelar,
       description:
-        "A refined SUV option for executive arrivals, special occasions, and comfortable city travel.",
+        "A refined luxury SUV for airport arrivals, business days and occasions that deserve a memorable entrance.",
     },
     {
       name: "Lexus GX 460",
@@ -165,7 +165,7 @@ export const fleetVehicles = [
       filters: ["suv", "premium"],
       image: lexusGx460,
       description:
-        "A premium SUV choice for airport transfers, business bookings, and longer journeys.",
+        "A premium SUV suited to airport transfers and business trips, with the versatility for a longer journey.",
     },
     {
       name: "Lexus ES 350",
@@ -176,7 +176,7 @@ export const fleetVehicles = [
       filters: ["sedan"],
       image: lexusEs,
       description:
-        "A polished sedan option for city trips, meetings, and everyday executive comfort.",
+        "A polished executive sedan for moving between meetings or enjoying an unhurried day in the city.",
     },
     {
       name: "Toyota Hilux",
@@ -187,7 +187,7 @@ export const fleetVehicles = [
       filters: ["pickup"],
       image: toyotaHilux,
       description:
-        "A versatile pickup option for work-related trips and journeys needing extra utility.",
+        "A practical pickup for work-related trips and journeys where extra utility matters.",
     },
     {
       name: "Mercedes-Benz GLE",
@@ -198,7 +198,7 @@ export const fleetVehicles = [
       filters: ["suv", "premium"],
       image: mercedesGle,
       description:
-        "An executive SUV for business travel, celebrations, and comfortable city journeys.",
+        "An executive SUV for business travel, city plans and celebrations that call for a polished arrival.",
     },
     {
       name: "Toyota Camry",
@@ -220,7 +220,7 @@ export const fleetVehicles = [
       filters: ["suv", "premium"],
       image: toyotaLandCruiser,
       description:
-        "A full-size SUV option for extended bookings, special events, and road trips.",
+        "A full-size SUV for road trips, longer bookings and occasions that call for a substantial ride.",
     },
     {
       name: "Mercedes-Benz Viano",
@@ -231,7 +231,7 @@ export const fleetVehicles = [
       filters: ["group", "premium"],
       image: viano,
       description:
-        "A premium people-carrier option for group journeys and comfortable airport transfers.",
+        "A premium people-carrier for family and group journeys, from airport transfers to days out together.",
     },
     {
       name: "Toyota Highlander",
@@ -253,7 +253,7 @@ export const fleetVehicles = [
       filters: ["suv", "premium"],
       image: mercedesG63,
       description:
-        "A distinctive performance SUV option for premium arrivals and special occasions.",
+        "A distinctive performance SUV for premium arrivals and special occasions around the city.",
     },
     {
       name: "Mercedes-Benz Sprinter",

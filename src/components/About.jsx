@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import car from "../images/prado25.jpg";
-import director from "../images/men.avif";
+import director from "../images/bakin.webp";
 import Footer from "./Footer";
 
 const About = () => (

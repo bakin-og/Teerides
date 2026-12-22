@@ -90,7 +90,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .fleet-card--carousel .fleet-photo img, .fleet-card--carousel .fleet-details { animation: none !important; }
 .fleet-playback { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; margin-top: 14px; }
 .fleet-swipe-hint { margin: 0; text-align: center; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #555e68; }
-.fleet-autoplay-toggle { min-height: 44px; padding: 8px; border: 0; background: transparent; color: var(--color-accent); font-size: .8rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .fleet-swipe-hint span { display: inline-block; color: var(--color-accent); animation: swipe-nudge 1.6s ease-in-out infinite; }
 .fleet-swipe-hint span:last-child { animation-delay: .8s; }
 @keyframes swipe-nudge { 0%, 100% { transform: translateX(0); opacity: .5; } 50% { transform: translateX(4px); opacity: 1; } }
@@ -259,7 +258,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .booking-summary h2 { color: white; font-size: 1.8rem; font-weight: 800; }
 .booking-summary a { color: #ffd098; }
 .booking-summary .ride-eyebrow { color: var(--color-accent-soft); }
-.bestseller-picker button { min-height: 48px; }
+.bestseller-card { min-height: 0; }
+.bestseller-card .fleet-details > p:not(.ride-eyebrow):not(.fleet-price):not(.ride-disclaimer) { min-height: 0; }
+.bestseller-rate { margin: 8px 0 24px; }
+.bestseller-rate > span { color: var(--color-muted); font-size: .75rem; font-weight: 700; }
+.bestseller-rate .fleet-price { margin: 4px 0; }
+.bestseller-rate > p:not(.fleet-price) { margin: 0; color: var(--color-muted); font-size: .85rem; }
+.bestseller-navigation { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 12px; }
+.bestseller-picker { width: min(100%, 360px); }
 .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 .contact-form-card { min-width: 0; padding: clamp(24px, 4vw, 42px); border: 1px solid #e5ddd1; border-radius: 24px; background: var(--color-surface); box-shadow: 0 20px 60px rgba(35,29,25,.07); scroll-margin-top: 100px; }
 .contact-form-heading { padding-bottom: 24px; border-bottom: 1px solid #e5ddd1; }

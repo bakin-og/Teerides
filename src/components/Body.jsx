@@ -23,7 +23,6 @@ const Body = ({ featured = false }) => {
   const [photoIndex, setPhotoIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const vehicles = featured ? fleetVehicles.slice(0, 5) : fleetVehicles.filter((vehicle) => filter === "all" || vehicle.filters.includes(filter));
   const cardId = featured ? "featured-vehicle" : "fleet-vehicle";
@@ -90,12 +89,12 @@ const Body = ({ featured = false }) => {
   }, []);
 
   useEffect(() => {
-    if (paused || hovered || focused || reducedMotion || vehicles.length < 2) return undefined;
+    if (hovered || focused || reducedMotion || vehicles.length < 2) return undefined;
     const timer = window.setInterval(() => {
       if (!document.hidden && !dragRef.current) go(1, 0, index === vehicles.length - 1);
     }, AUTOPLAY_DELAY);
     return () => window.clearInterval(timer);
-  }, [focused, go, hovered, index, paused, reducedMotion, vehicles.length]);
+  }, [focused, go, hovered, index, reducedMotion, vehicles.length]);
 
   useEffect(() => () => {
     animationRef.current?.cancel();
@@ -147,7 +146,7 @@ const Body = ({ featured = false }) => {
     const photo = vehicle.photos[isCurrent ? photoIndex : 0] ?? vehicle.photos[0];
     const rate = getStartingBookingRate(vehicle.name);
     return (
-      <article className="fleet-card fleet-card--carousel fleet-slide" key={key} id={isCurrent ? cardId : undefined} aria-live={isCurrent ? (paused || hovered || focused || reducedMotion ? "polite" : "off") : undefined} aria-hidden={isCurrent ? undefined : true} inert={isCurrent ? undefined : true}>
+      <article className="fleet-card fleet-card--carousel fleet-slide" key={key} id={isCurrent ? cardId : undefined} aria-live={isCurrent ? (hovered || focused || reducedMotion ? "polite" : "off") : undefined} aria-hidden={isCurrent ? undefined : true} inert={isCurrent ? undefined : true}>
         <div className="fleet-photo">
           <div className="fleet-image-frame"><VehicleImage key={`${vehicle.name}-${photo.src}`} src={photo.src} alt={`${vehicle.name}, ${photo.label.toLowerCase()}`} className={photo.isDetail ? "fleet-photo-detail" : ""} loading={featured && !isCurrent ? "lazy" : "eager"} /></div>
           {vehicle.photos.length > 1 && <div className="fleet-photo-options" role="group" aria-label="Vehicle photo views">{vehicle.photos.map((item, photoNumber) => <button key={item.label} type="button" className={photoNumber === (isCurrent ? photoIndex : 0) ? "active" : ""} aria-pressed={photoNumber === (isCurrent ? photoIndex : 0)} onClick={() => setPhotoIndex(photoNumber)}>{item.label}</button>)}</div>}
@@ -173,10 +172,7 @@ const Body = ({ featured = false }) => {
       onPointerLeave={(event) => {
         if (event.pointerType !== "touch") setHovered(false);
       }}
-      onFocusCapture={(event) => {
-        setFocused(true);
-        if (event.target.matches(":focus-visible")) setPaused(true);
-      }}
+      onFocusCapture={() => setFocused(true)}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
@@ -204,10 +200,6 @@ const Body = ({ featured = false }) => {
         </div>
         {vehicles.length > 1 && <div className="fleet-playback">
           <p className="fleet-swipe-hint" aria-hidden="true"><span>←</span> Drag or swipe the car to browse <span>→</span></p>
-          {!reducedMotion && <button type="button" className="fleet-autoplay-toggle" onClick={() => {
-            if (paused) setFocused(false);
-            setPaused(!paused);
-          }}>{paused ? "Resume autoplay" : "Pause autoplay"}</button>}
         </div>}
         <p className="ride-disclaimer">Prices are estimates and subject to confirmation. Passenger capacity and availability should be confirmed with our team.</p>
       </div>
